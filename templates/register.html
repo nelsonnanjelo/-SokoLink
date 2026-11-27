@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SokoLink</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}">
+
+    <!-- AlertifyJS CSS -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/alertify.js/1.13.1/css/alertify.min.css">
+
+
+    <style>
+
+        :root {
+            --pink: #ed36b7;
+            --pink-light: #ff70d0;
+            --green: #4dff68;
+            --background: #05090c;
+            --card: #10171d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: radial-gradient(
+                circle at 50% 45%,
+                #10201d 0%,
+                #080e12 40%,
+                #020405 100%
+            );
+
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+
+            padding: 45px 15px;
+            overflow-x: hidden;
+        }
+
+
+        /* MAIN WRAPPER */
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 470px;
+            position: relative;
+            padding: 12px;
+        }
+
+
+        /* ANIMATED CIRCULAR GREEN RING */
+
+        .ring {
+            position: absolute;
+
+            width: 440px;
+            height: 440px;
+
+            max-width: 100%;
+            aspect-ratio: 1;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border-radius: 50%;
+            z-index: 0;
+
+            background: repeating-conic-gradient(
+                from -90deg,
+                rgba(77, 255, 104, 0.5) 0deg 1deg,
+                transparent 1deg 2.5deg
+            );
+
+            filter: blur(.5px) contrast(1.1);
+
+            animation: rotateRing 25s linear infinite;
+
+            mask: radial-gradient(
+                circle,
+                transparent 0 68%,
+                black 69% 100%
+            );
+
+            -webkit-mask: radial-gradient(
+                circle,
+                transparent 0 68%,
+                black 69% 100%
+            );
+        }
+
+
+        .ring::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            border-radius: 50%;
+
+            background: conic-gradient(
+                transparent 0deg 275deg,
+                rgba(255, 45, 190, .95) 290deg,
+                rgba(255, 45, 190, .1) 310deg,
+                transparent 325deg
+            );
+        }
+
+
+        @keyframes rotateRing {
+
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+
+        }
+
+
+        /* REGISTRATION CARD */
+
+        .register-card {
+            position: relative;
+            z-index: 1;
+
+            width: 100%;
+
+            background: rgba(12, 19, 24, .94);
+
+            border: 1px solid rgba(255, 255, 255, .08);
+
+            border-radius: 28px;
+
+            padding: 40px 32px;
+
+            box-shadow:
+                0 0 35px rgba(237, 54, 183, .12),
+                0 0 70px rgba(77, 255, 104, .06),
+                inset 0 0 25px rgba(255, 255, 255, .015);
+
+            backdrop-filter: blur(15px);
+        }
+
+
+        /* TITLE */
+
+        .register-title {
+            text-align: center;
+
+            color: var(--pink-light);
+
+            font-size: 32px;
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+            text-shadow: 0 0 18px rgba(237, 54, 183, .5);
+        }
+
+
+        .register-subtitle {
+            text-align: center;
+
+            color: #8c9ba5;
+
+            font-size: 13px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* INPUT FIELDS */
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+
+        .input-group-custom input {
+            width: 100%;
+            height: 55px;
+
+            padding: 0 48px 0 18px;
+
+            border-radius: 35px;
+
+            border: 1px solid #35434a;
+
+            outline: none;
+
+            background: #151f26;
+            color: white;
+
+            font-size: 14px;
+
+            transition: .3s ease;
+        }
+
+
+        .input-group-custom input::placeholder {
+            color: #89949d;
+        }
+
+
+        .input-group-custom input:focus {
+            border-color: var(--pink);
+
+            box-shadow: 0 0 15px rgba(237, 54, 183, .22);
+
+            background: #18232b;
+        }
+
+
+        .input-icon {
+            position: absolute;
+
+            right: 19px;
+            top: 17px;
+
+            color: #89949d;
+
+            font-size: 17px;
+        }
+
+
+        .password-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+
+
+        /* TERMS AND CONDITIONS */
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+
+            gap: 10px;
+
+            margin: 8px 5px 25px;
+
+            color: #9aa6ae;
+
+            font-size: 12px;
+        }
+
+
+        .terms input {
+            accent-color: var(--pink);
+            margin-top: 3px;
+        }
+
+
+        .terms a,
+        .login-link a {
+            color: var(--pink-light);
+            text-decoration: none;
+        }
+
+
+        .terms a:hover,
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* REGISTER BUTTON */
+
+        .register-btn {
+            width: 100%;
+            height: 54px;
+
+            border: none;
+            border-radius: 35px;
+
+            background: linear-gradient(
+                100deg,
+                #e52db4,
+                #ff75c8
+            );
+
+            color: #170a14;
+
+            font-weight: 700;
+            font-size: 16px;
+
+            letter-spacing: .5px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 25px rgba(237, 54, 183, .3);
+
+            transition: .3s ease;
+        }
+
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 30px rgba(237, 54, 183, .5);
+        }
+
+
+        .register-btn:active {
+            transform: scale(.98);
+        }
+
+
+        /* LOGIN LINK */
+
+        .login-link {
+            text-align: center;
+
+            margin-top: 23px;
+
+            font-size: 14px;
+
+            color: #a4aeb5;
+        }
+
+
+        .login-link a {
+            font-weight: 600;
+        }
+
+
+        /* FOOTER */
+
+        .bottom-text {
+            text-align: center;
+
+            color: #64727a;
+
+            font-size: 11px;
+
+            margin-top: 25px;
+        }
+
+
+        /* =================================
+           MODERN ALERTIFYJS DESIGN
+        ================================= */
+
+
+        .alertify-notifier {
+            z-index: 99999 !important;
+        }
+
+
+        /* NOTIFICATION CARD */
+
+        .alertify-notifier .ajs-message {
+
+            position: relative;
+
+            background: rgba(12, 19, 24, 0.97) !important;
+
+            color: #f1f5f9 !important;
+
+            border: 1px solid rgba(255, 255, 255, .09) !important;
+
+            border-radius: 15px !important;
+
+            padding: 17px 42px 17px 20px !important;
+
+            margin-bottom: 12px !important;
+
+            min-width: 300px;
+            max-width: 380px;
+
+            font-family: 'Segoe UI', sans-serif !important;
+
+            font-size: 14px !important;
+
+            font-weight: 500 !important;
+
+            line-height: 1.5 !important;
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, .5),
+                0 0 20px rgba(237, 54, 183, .08) !important;
+
+            backdrop-filter: blur(18px);
+
+            -webkit-backdrop-filter: blur(18px);
+
+            opacity: 1 !important;
+
+            animation: alertSlideIn .4s ease both;
+
+        }
+
+
+        /* SUCCESS NOTIFICATION */
+
+        .alertify-notifier .ajs-message.ajs-success {
+
+            border-left: 4px solid #4dff68 !important;
+
+        }
+
+
+        /* ERROR NOTIFICATION */
+
+        .alertify-notifier .ajs-message.ajs-error {
+
+            border-left: 4px solid #ff4757 !important;
+
+        }
+
+
+        /* WARNING NOTIFICATION */
+
+        .alertify-notifier .ajs-message.ajs-warning {
+
+            border-left: 4px solid #ffc107 !important;
+
+        }
+
+
+        /* INFORMATION NOTIFICATION */
+
+        .alertify-notifier .ajs-message.ajs-message {
+
+            border-left: 4px solid #ed36b7 !important;
+
+        }
+
+
+        /* ENTRANCE ANIMATION */
+
+        @keyframes alertSlideIn {
+
+            from {
+                opacity: 0;
+                transform: translateX(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+        }
+
+
+        /* EXIT ANIMATION */
+
+        .alertify-notifier .ajs-message.ajs-hide {
+
+            animation: alertSlideOut .35s ease forwards;
+
+        }
+
+
+        @keyframes alertSlideOut {
+
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(35px);
+            }
+
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 35px 12px;
+            }
+
+            .register-wrapper {
+                max-width: 390px;
+            }
+
+            .register-card {
+                padding: 35px 23px;
+            }
+
+            .ring {
+                width: 360px;
+            }
+
+            .register-title {
+                font-size: 28px;
+            }
+
+            .alertify-notifier .ajs-message {
+                min-width: 260px;
+                max-width: calc(100vw - 30px);
+            }
+
+        }
+
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .ring {
+                animation: none;
+            }
+
+            .alertify-notifier .ajs-message {
+                animation: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="register-wrapper">
+
+
+        <!-- ANIMATED GREEN RING -->
+
+        <div class="ring"></div>
+
+
+        <!-- REGISTRATION CARD -->
+
+        <div class="register-card">
+
+
+            <h2 class="register-title">
+                Create Account
+            </h2>
+
+
+            <p class="register-subtitle">
+                Join us today and get started
+            </p>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="input-group-custom">
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Username"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <span class="input-icon">👤</span>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group-custom">
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <span
+                        class="input-icon password-toggle"
+                        onclick="togglePassword('password', this)"
+                    >
+                        ◉
+                    </span>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="input-group-custom">
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        id="confirm_password"
+                        placeholder="Confirm Password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <span
+                        class="input-icon password-toggle"
+                        onclick="togglePassword('confirm_password', this)"
+                    >
+                        ◉
+                    </span>
+
+                </div>
+
+
+                <!-- TERMS -->
+
+                <div class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                    >
+
+                    <label for="terms">
+
+                        I agree to the
+
+                        <a href="#!">Terms of Service</a>
+
+                        and Privacy Policy.
+
+                    </label>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button type="submit" class="register-btn">
+
+                    Create Account
+
+                </button>
+
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="/login/">Login</a>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="bottom-text">
+
+                Secure Registration · Your information is protected
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- DJANGO MESSAGES -->
+
+    <div id="django-messages" style="display: none;">
+
+        {% for message in messages %}
+
+            <div
+                class="django-message"
+                data-message="{{ message|escape }}"
+                data-tag="{{ message.tags }}">
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+
+    <!-- ALERTIFYJS -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/alertify.js/1.13.1/alertify.min.js"></script>
+
+
+    <script>
+
+        // AlertifyJS configuration
+
+        alertify.set('notifier', 'position', 'top-right');
+
+        // Automatically disappear after 4 seconds
+
+        alertify.set('notifier', 'delay', 4);
+
+
+        // Display Django messages
+
+        document.querySelectorAll('.django-message').forEach(function(item) {
+
+            const message = item.dataset.message;
+            const tag = item.dataset.tag;
+
+            if (tag.includes('success')) {
+
+                alertify.success(message);
+
+            }
+
+            else if (tag.includes('error')) {
+
+                alertify.error(message);
+
+            }
+
+            else if (tag.includes('warning')) {
+
+                alertify.warning(message);
+
+            }
+
+            else {
+
+                alertify.message(message);
+
+            }
+
+        });
+
+
+    </script>
+
+
+
+    <!-- PASSWORD VISIBILITY JAVASCRIPT -->
+
+    <script>
+
+        function togglePassword(inputId, icon) {
+
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                icon.textContent = "◎";
+
+            }
+
+            else {
+
+                input.type = "password";
+
+                icon.textContent = "◉";
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

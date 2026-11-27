@@ -1,0 +1,1024 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Contact Management System</title>
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/custom.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
+
+    <!-- Alertify -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/bootstrap.min.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-grid-fill"></i>
+            </div>
+            <span>Sokolink</span>
+        </div>
+
+        <div class="menu-heading">
+            MAIN MENU
+        </div>
+
+        <a href="/" class="sidebar-link">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-person-lines-fill"></i>
+            <span>Manage Contacts</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-receipt-cutoff"></i>
+            <span>Bills</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-box-seam"></i>
+            <span>Products</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-grid-fill"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-people-fill"></i>
+            <span>Customers</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-cart-check-fill"></i>
+            <span>Orders</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-truck"></i>
+            <span>Suppliers</span>
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1 class="page-title">
+                    Contact Management
+                </h1>
+
+                <p class="page-subtitle">
+                    View, manage and update all registered contacts.
+                </p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+                    <p class="profile-name">
+                        Administrator
+                    </p>
+
+                    <p class="profile-role">
+                        System Manager
+                    </p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="row g-3">
+
+            <div class="col-md-4">
+                <div class="stats-card">
+
+                    <div class="stats-icon purple">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div class="stats-number">
+                        {{ all|length }}
+                    </div>
+
+                    <div class="stats-label">
+                        Total Registered Contacts
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="stats-card">
+
+                    <div class="stats-icon green">
+                        <i class="bi bi-envelope-check-fill"></i>
+                    </div>
+
+                    <div class="stats-number">
+                        {{ all|length }}
+                    </div>
+
+                    <div class="stats-label">
+                        Available Contact Records
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="stats-card">
+
+                    <div class="stats-icon orange">
+                        <i class="bi bi-database-fill-check"></i>
+                    </div>
+
+                    <div class="stats-number">
+                        Active
+                    </div>
+
+                    <div class="stats-label">
+                        Contact Management Status
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT TABLE -->
+        <section class="content-card">
+
+            <div class="content-card-header">
+
+                <div>
+                    <h5 class="content-card-title">
+                        <i class="bi bi-person-lines-fill me-2 text-primary"></i>
+                        All Contacts
+                    </h5>
+
+                    <p class="content-card-subtitle">
+                        Manage all contact submissions from here.
+                    </p>
+                </div>
+
+                <!-- ADD CONTACT BUTTON -->
+                <button type="button"
+                        class="btn btn-primary px-3 py-2 rounded-3"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addContactModal">
+
+                    <i class="bi bi-person-plus-fill me-1"></i>
+                    Add Contact
+
+                </button>
+
+            </div>
+
+
+            <div class="content-card-body">
+
+                <div class="table-responsive">
+
+                    <table id="contactTable" class="table">
+
+                        <thead>
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for contact in all %}
+
+                            <tr>
+
+                                <td>
+                                    <span class="contact-name">
+                                        {{ contact.name }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="contact-email">
+                                        {{ contact.email }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="subject-badge">
+                                        {{ contact.subject }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="message-preview"
+                                          title="{{ contact.message }}">
+                                        {{ contact.message }}
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="action-buttons">
+
+                                        <!-- VIEW -->
+                                        <button type="button"
+                                                class="action-btn btn-view"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewModal{{ contact.id }}"
+                                                title="View Contact">
+
+                                            <i class="bi bi-eye"></i>
+                                            View
+
+                                        </button>
+
+
+                                        <!-- EDIT -->
+                                        <button type="button"
+                                                class="action-btn btn-edit"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editModal{{ contact.id }}"
+                                                title="Edit Contact">
+
+                                            <i class="bi bi-pencil-square"></i>
+                                            Edit
+
+                                        </button>
+
+
+                                        <!-- VIEW ON PAGE -->
+                                        <a href="/edit/{{ contact.id }}"
+                                           class="action-btn btn-page"
+                                           title="Open Contact Page">
+
+                                            <i class="bi bi-box-arrow-up-right"></i>
+                                            Page
+
+                                        </a>
+
+
+                                        <!-- DELETE -->
+                                        <a href="/delete/{{ contact.id }}"
+                                           class="action-btn btn-delete delete-contact"
+                                           title="Delete Contact">
+
+                                            <i class="bi bi-trash3"></i>
+                                            Delete
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="5" class="text-center py-5">
+
+                                    <i class="bi bi-inbox fs-1 text-secondary d-block mb-3"></i>
+
+                                    <strong>No contacts found.</strong>
+
+                                    <p class="text-muted mt-2">
+                                        There are currently no registered contacts.
+                                    </p>
+
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            Contact Management System &copy; 2026.
+            All rights reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- ========================================= -->
+    <!-- MODERN ADD CONTACT MODAL -->
+    <!-- ========================================= -->
+
+    <div class="modal fade"
+         id="addContactModal"
+         tabindex="-1"
+         aria-labelledby="addContactModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <!-- MODAL HEADER -->
+                <div class="modal-header border-0 text-white px-4 py-4"
+                     style="background: linear-gradient(135deg, #2457d6, #1743ae);">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="d-flex align-items-center justify-content-center rounded-3 bg-white bg-opacity-25"
+                             style="width: 52px; height: 52px;">
+
+                            <i class="bi bi-person-plus-fill fs-3"></i>
+
+                        </div>
+
+                        <div>
+                            <h5 class="modal-title fw-bold mb-1"
+                                id="addContactModalLabel">
+
+                                Add New Contact
+
+                            </h5>
+
+                            <p class="mb-0 small text-white-50">
+                                Create and save a new contact record
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+
+                <!-- MODAL BODY -->
+                <div class="modal-body p-4 p-md-5">
+
+                    <form method="POST" action="/add-contact/">
+
+                        {% csrf_token %}
+
+                        <!-- SECTION TITLE -->
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold text-dark mb-1">
+                                <i class="bi bi-person-vcard text-primary me-2"></i>
+                                Personal Information
+                            </h6>
+
+                            <p class="text-muted small mb-0">
+                                Provide the basic details of the contact.
+                            </p>
+
+                        </div>
+
+
+                        <div class="row g-4">
+
+                            <!-- NAME -->
+                            <div class="col-md-6">
+
+                                <label for="add-name-field"
+                                       class="form-label fw-semibold">
+
+                                    Full Name
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="bi bi-person text-muted"></i>
+                                    </span>
+
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        id="add-name-field"
+                                        class="form-control border-start-0 ps-0"
+                                        placeholder="e.g. John Doe"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+                            <div class="col-md-6">
+
+                                <label for="add-email-field"
+                                       class="form-label fw-semibold">
+
+                                    Email Address
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="bi bi-envelope text-muted"></i>
+                                    </span>
+
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        id="add-email-field"
+                                        class="form-control border-start-0 ps-0"
+                                        placeholder="example@email.com"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SUBJECT -->
+                            <div class="col-12">
+
+                                <label for="add-subject-field"
+                                       class="form-label fw-semibold">
+
+                                    Subject
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="bi bi-chat-left-text text-muted"></i>
+                                    </span>
+
+                                    <input
+                                        type="text"
+                                        name="subject"
+                                        id="add-subject-field"
+                                        class="form-control border-start-0 ps-0"
+                                        placeholder="Enter contact subject"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MESSAGE SECTION -->
+                            <div class="col-12">
+
+                                <div class="mb-3">
+
+                                    <h6 class="fw-bold text-dark mb-1">
+                                        <i class="bi bi-chat-square-text text-primary me-2"></i>
+                                        Message Details
+                                    </h6>
+
+                                    <p class="text-muted small mb-0">
+                                        Add any additional information about this contact.
+                                    </p>
+
+                                </div>
+
+
+                                <label for="add-message-field"
+                                       class="form-label fw-semibold">
+
+                                    Message
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <textarea
+                                    name="message"
+                                    id="add-message-field"
+                                    class="form-control"
+                                    placeholder="Write your message here..."
+                                    rows="5"
+                                    required
+                                ></textarea>
+
+                                <div class="d-flex justify-content-between mt-2">
+
+                                    <small class="text-muted">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Enter the contact message.
+                                    </small>
+
+                                    <small class="text-muted">
+                                        Required fields *
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FORM FOOTER -->
+                        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 border-top pt-4 mt-4">
+
+                            <div class="text-muted small">
+
+                                <i class="bi bi-shield-check text-success me-1"></i>
+
+                                Your contact information will be saved securely.
+
+                            </div>
+
+
+                            <div class="d-flex justify-content-end gap-2">
+
+                                <button type="button"
+                                        class="btn btn-light border px-4 py-2 rounded-3"
+                                        data-bs-dismiss="modal">
+
+                                    Cancel
+
+                                </button>
+
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 py-2 rounded-3">
+
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Save Contact
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- VIEW AND EDIT CONTACT MODALS -->
+    <!-- ========================================= -->
+
+    {% for contact in all %}
+
+
+    <!-- VIEW CONTACT MODAL -->
+    <div class="modal fade"
+         id="viewModal{{ contact.id }}"
+         tabindex="-1"
+         aria-labelledby="viewModalLabel{{ contact.id }}"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header view-header">
+
+                    <div>
+                        <h5 class="modal-title"
+                            id="viewModalLabel{{ contact.id }}">
+
+                            <i class="bi bi-person-vcard-fill text-primary me-2"></i>
+                            Contact Details
+
+                        </h5>
+
+                        <small class="text-muted">
+                            Complete contact information
+                        </small>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <p class="detail-label">
+                                <i class="bi bi-person me-1"></i>
+                                Full Name
+                            </p>
+
+                            <div class="detail-value">
+                                {{ contact.name }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <p class="detail-label">
+                                <i class="bi bi-envelope me-1"></i>
+                                Email Address
+                            </p>
+
+                            <div class="detail-value">
+                                {{ contact.email }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-12">
+
+                            <p class="detail-label">
+                                <i class="bi bi-chat-left-text me-1"></i>
+                                Subject
+                            </p>
+
+                            <div class="detail-value">
+                                {{ contact.subject }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-12">
+
+                            <p class="detail-label">
+                                <i class="bi bi-chat-square-text me-1"></i>
+                                Message
+                            </p>
+
+                            <div class="detail-value">
+                                {{ contact.message }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary px-4"
+                            data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EDIT CONTACT MODAL -->
+    <div class="modal fade"
+         id="editModal{{ contact.id }}"
+         tabindex="-1"
+         aria-labelledby="editModalLabel{{ contact.id }}"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header edit-header">
+
+                    <div>
+                        <h5 class="modal-title"
+                            id="editModalLabel{{ contact.id }}">
+
+                            <i class="bi bi-pencil-square text-success me-2"></i>
+                            Modify Contact Details
+
+                        </h5>
+
+                        <small class="text-muted">
+                            Update the contact information below.
+                        </small>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <form method="POST"
+      action="{% url 'contact_update' contact.id %}">
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+
+                            <!-- NAME -->
+                            <div class="col-md-6">
+
+                                <label for="name{{ contact.id }}"
+                                       class="form-label">
+
+                                    Full Name
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    id="name{{ contact.id }}"
+                                    class="form-control"
+                                    value="{{ contact.name }}"
+                                    placeholder="Enter full name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+                            <div class="col-md-6">
+
+                                <label for="email{{ contact.id }}"
+                                       class="form-label">
+
+                                    Email Address
+
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    id="email{{ contact.id }}"
+                                    class="form-control"
+                                    value="{{ contact.email }}"
+                                    placeholder="Enter email address"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- SUBJECT -->
+                            <div class="col-md-12">
+
+                                <label for="subject{{ contact.id }}"
+                                       class="form-label">
+
+                                    Subject
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="subject"
+                                    id="subject{{ contact.id }}"
+                                    class="form-control"
+                                    value="{{ contact.subject }}"
+                                    placeholder="Enter subject"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- MESSAGE -->
+                            <div class="col-md-12">
+
+                                <label for="message{{ contact.id }}"
+                                       class="form-label">
+
+                                    Message
+
+                                </label>
+
+                                <textarea
+                                    name="message"
+                                    id="message{{ contact.id }}"
+                                    class="form-control"
+                                    rows="5"
+                                    placeholder="Enter message"
+                                    required
+                                >{{ contact.message }}</textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+
+                            <button type="button"
+                                    class="btn btn-secondary px-4"
+                                    data-bs-dismiss="modal">
+
+                                Cancel
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+
+                                <i class="bi bi-check-circle me-1"></i>
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% endfor %}
+
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            // DATATABLES
+            $('#contactTable').DataTable({
+
+                pageLength: 5,
+
+                lengthMenu: [5, 10, 25, 50],
+
+                ordering: true,
+
+                searching: true,
+
+                paging: true,
+
+                info: true,
+
+                language: {
+
+                    search: "",
+
+                    searchPlaceholder: "Search contacts...",
+
+                    emptyTable: "No contact records available",
+
+                    zeroRecords: "No matching contacts found",
+
+                    lengthMenu: "Show _MENU_ records",
+
+                    info: "Showing _START_ to _END_ of _TOTAL_ contacts",
+
+                    infoEmpty: "No contacts available"
+
+                }
+
+            });
+
+
+            // ALERTIFY
+            alertify.defaults.theme.ok = "btn btn-danger";
+
+            alertify.defaults.theme.cancel = "btn btn-secondary";
+
+
+            // DELETE CONFIRMATION
+            $(document).on('click', '.delete-contact', function (e) {
+
+                e.preventDefault();
+
+                let deleteUrl = $(this).attr('href');
+
+                alertify.confirm(
+
+                    'Confirm Contact Deletion',
+
+                    'Are you sure you want to delete this contact? This action cannot be undone.',
+
+                    function () {
+
+                        window.location.href = deleteUrl;
+
+                    },
+
+                    function () {
+
+                        alertify.message('Deletion cancelled');
+
+                    }
+
+                ).set('labels', {
+
+                    ok: 'Yes, Delete',
+
+                    cancel: 'Cancel'
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
